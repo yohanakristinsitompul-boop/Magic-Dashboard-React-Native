@@ -1,0 +1,78 @@
+import React, { useState } from 'react';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, SafeAreaView } from 'react-native';
+
+export default function MagicDashboard() {
+  // 1. STATE MANAGEMENT (Requirement Utama)
+  const [count, setCount] = useState(0);
+  const [name, setName] = useState('');
+  const [bgColor, setBgColor] = useState('#f8f9fa');
+
+  // 2. LOGIC FUNCTIONS
+  const increment = () => setCount(count + 1);
+  const decrement = () => {
+    if (count > 0) setCount(count - 1); // Validasi agar tidak negatif
+  };
+
+  const changeBg = () => {
+    const colors = ['#ffe9e9', '#e9ffef', '#e9f2ff', '#fffde9'];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    setBgColor(randomColor);
+  };
+
+  return (
+    <SafeAreaView style={[styles.container, { backgroundColor: bgColor }]}>
+      <View style={styles.card}>
+        <Text style={styles.title}>✨ Magic Dashboard ✨</Text>
+
+        {/* COUNTER SYSTEM */}
+        <View style={styles.section}>
+          <Text style={styles.counterLabel}>Counter System</Text>
+          <Text style={styles.counterValue}>{count}</Text>
+          <View style={styles.row}>
+            <TouchableOpacity style={styles.btnRed} onPress={decrement}>
+              <Text style={styles.btnText}>-</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.btnGreen} onPress={increment}>
+              <Text style={styles.btnText}>+</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* GREETING FORM (Two-way Binding) */}
+        <View style={styles.section}>
+          <Text style={styles.inputLabel}>Input Nama Kamu:</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Ketik di sini..."
+            onChangeText={(text) => setName(text)}
+            value={name}
+          />
+          <Text style={styles.greeting}>
+            {name ? `Halo, ${name}! 👋` : 'Menunggu nama...'}
+          </Text>
+        </View>
+
+        <TouchableOpacity style={styles.btnColor} onPress={changeBg}>
+          <Text style={styles.btnTextSmall}>Ganti Warna Background</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  card: { width: '85%', backgroundColor: 'white', borderRadius: 20, padding: 20, elevation: 5 },
+  title: { fontSize: 22, fontWeight: 'bold', textAlign: 'center', marginBottom: 20 },
+  section: { marginBottom: 20, alignItems: 'center' },
+  counterLabel: { fontSize: 14, color: '#666' },
+  counterValue: { fontSize: 50, fontWeight: 'bold', marginVertical: 10 },
+  row: { flexDirection: 'row', gap: 15 },
+  btnGreen: { backgroundColor: '#2ecc71', paddingHorizontal: 25, paddingVertical: 10, borderRadius: 10 },
+  btnRed: { backgroundColor: '#e74c3c', paddingHorizontal: 25, paddingVertical: 10, borderRadius: 10 },
+  btnText: { color: 'white', fontSize: 20, fontWeight: 'bold' },
+  input: { width: '100%', borderBottomWidth: 1, borderColor: '#ddd', padding: 8, textAlign: 'center' },
+  greeting: { marginTop: 10, fontStyle: 'italic', color: '#34495e' },
+  btnColor: { backgroundColor: '#3498db', padding: 12, borderRadius: 10 },
+  btnTextSmall: { color: 'white', fontSize: 12, fontWeight: 'bold' },
+});
